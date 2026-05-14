@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VCPH Mid-Year EOFY 2026 Campaign Visual Workflow</title>
+  <style>
+    :root {
+      --bg: #061326;
+      --bg-2: #0b1b34;
+      --card: rgba(255,255,255,0.10);
+      --card-strong: rgba(255,255,255,0.16);
+      --line: rgba(255,255,255,0.15);
+      --text: #ffffff;
+      --muted: #d6e4f3;
+      --blue: #1248ed;
+      --cyan: #30adad;
+      --green: #40d9a4;
+      --yellow: #ffc857;
+      --orange: #ff8a3d;
+      --dark: #061326;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(18,72,237,0.35), transparent 34%),
+        radial-gradient(circle at 0% 35%, rgba(48,173,173,0.28), transparent 34%),
+        radial-gradient(circle at 65% 100%, rgba(64,217,164,0.16), transparent 30%),
+        linear-gradient(135deg, #061326 0%, #0b1b34 60%, #081524 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 48px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(48,173,173,0.16);
+      border: 1px solid rgba(48,173,173,0.4);
+      color: #c9ffff;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -2px;
+      font-weight: 900;
+    }
+
+    .hero p {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 19px;
+      margin-bottom: 0;
+    }
+
+    .hero-meta {
+      background: rgba(6,19,38,0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-item {
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .section-title {
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      margin: 12px 0 0;
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .phase-card {
+      overflow: hidden;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .phase-head {
+      padding: 20px;
+      min-height: 148px;
+    }
+
+    .phase-head.blue {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+    }
+
+    .phase-head.green {
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+    }
+
+    .phase-head.orange {
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      color: #1b1405;
+    }
+
+    .phase-label {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 8px;
+    }
+
+    .phase-head h3 {
+      font-size: 27px;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+
+    .phase-date {
+      font-size: 14px;
+      font-weight: 800;
+      opacity: 0.85;
+      margin-bottom: 0;
+    }
+
+    .phase-body {
+      padding: 22px;
+    }
+
+    .phase-focus {
+      color: #f5fbff;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(6,19,38,0.62);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .check {
+      flex: 0 0 auto;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #77f1e7;
+      color: var(--dark);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 10px;
+    }
+
+    .flow-step {
+      min-height: 132px;
+      background: rgba(6,19,38,0.72);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      width: 10px;
+      height: 2px;
+      background: rgba(119,241,231,0.7);
+    }
+
+    .flow-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #77f1e7;
+      color: var(--dark);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .flow-step p {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .mindmap-center {
+      display: grid;
+      place-items: center;
+      padding: 28px 0 10px;
+    }
+
+    .goal-circle {
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border: 1px solid rgba(255,255,255,0.35);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 34px;
+      box-shadow: 0 22px 50px rgba(18,72,237,0.35);
+    }
+
+    .goal-circle span {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.78);
+      margin-bottom: 8px;
+    }
+
+    .goal-circle strong {
+      font-size: 26px;
+      line-height: 1.08;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .mini-card {
+      background: rgba(6,19,38,0.62);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .mini-card h3 {
+      color: #c9ffff;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .pill-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.07);
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swimlane-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .lane-card {
+      background: rgba(6,19,38,0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .lane-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #77f1e7;
+      color: var(--dark);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .lane-card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .lane-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .cta-section {
+      margin-top: 28px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1;
+      letter-spacing: -1.4px;
+      margin: 12px 0 14px;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.9);
+      font-size: 18px;
+      margin-bottom: 0;
+    }
+
+    .conversion-box {
+      background: rgba(6,19,38,0.35);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .conversion-box h3 {
+      margin-bottom: 14px;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .conversion-step {
+      background: rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .conversion-step.final {
+      background: #ffffff;
+      color: var(--dark);
+      margin-bottom: 0;
+    }
+
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .cta-section,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .phase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .flow-step:not(:last-child)::after {
+        display: none;
+      }
+
+      .swimlane-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        width: min(100% - 20px, 1240px);
+        padding: 20px 0 32px;
+      }
+
+      .hero,
+      .section,
+      .cta-section {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .flow-grid,
+      .swimlane-grid,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .goal-circle {
+        width: 230px;
+        height: 230px;
+      }
+
+      .goal-circle strong {
+        font-size: 23px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+      }
+
+      .hero,
+      .section,
+      .phase-card,
+      .flow-step,
+      .lane-card,
+      .cta-section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .footer {
+        color: #374151;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="badge">Virtual Champions PH Campaign Workflow</span>
+        <h1>Mid-Year EOFY 2026 Campaign</h1>
+        <p>A visual execution map for the 33-day campaign from May 18 to June 19, built to turn Australian B2B prospects into free 30-minute discovery call bookings.</p>
+      </div>
+      <aside class="hero-meta">
+        <div class="meta-item">📅 May 18 to June 19, 2026</div>
+        <div class="meta-item">🎯 CTA: Free 30-minute call</div>
+        <div class="meta-item">🌏 Market: Australian B2B</div>
+      </aside>
+    </section>
+
+    <section class="phase-grid">
+      <article class="phase-card">
+        <div class="phase-head blue">
+          <p class="phase-label">Phase 1</p>
+          <h3>Awareness & Primer</h3>
+          <p class="phase-date">May 18 to May 25</p>
+        </div>
+        <div class="phase-body">
+          <p class="phase-focus">Build the foundation before ads launch.</p>
+          <div class="check-list">
+            <div class="check-item"><span class="check">✓</span><span>Clean CRM and segment contacts</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Build the GHL EOFY landing page</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Publish Blog 1</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Publish 3 to 5 organic posts</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Activate pixels and tracking</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="phase-card">
+        <div class="phase-head green">
+          <p class="phase-label">Phase 2</p>
+          <h3>Engagement & Nurture</h3>
+          <p class="phase-date">May 26 to June 8</p>
+        </div>
+        <div class="phase-body">
+          <p class="phase-focus">Launch channels and warm leads toward booking.</p>
+          <div class="check-list">
+            <div class="check-item"><span class="check">✓</span><span>Launch paid ads</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Activate segmented email sequences</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Publish Blogs 2 and 3</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Run newsletters</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Review performance on June 8</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="phase-card">
+        <div class="phase-head orange">
+          <p class="phase-label">Phase 3</p>
+          <h3>Conversion & Urgency</h3>
+          <p class="phase-date">June 9 to June 19</p>
+        </div>
+        <div class="phase-body">
+          <p class="phase-focus">Push warm audiences to book before the promo ends.</p>
+          <div class="check-list">
+            <div class="check-item"><span class="check">✓</span><span>Run countdown content</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Increase retargeting</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Send final emails</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Push discovery call CTA</span></div>
+            <div class="check-item"><span class="check">✓</span><span>Track bookings daily</span></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="badge">Campaign Flowchart</span>
+        <h2>From kickoff to booked calls</h2>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step"><div class="flow-number">1</div><p>Campaign Kickoff</p></div>
+        <div class="flow-step"><div class="flow-number">2</div><p>CRM, Tracking & Landing Page Setup</p></div>
+        <div class="flow-step"><div class="flow-number">3</div><p>Organic Primer Content</p></div>
+        <div class="flow-step"><div class="flow-number">4</div><p>Ads & Email Launch</p></div>
+        <div class="flow-step"><div class="flow-number">5</div><p>Lead Nurture</p></div>
+        <div class="flow-step"><div class="flow-number">6</div><p>June 8 Review</p></div>
+        <div class="flow-step"><div class="flow-number">7</div><p>Urgency Push</p></div>
+        <div class="flow-step"><div class="flow-number">8</div><p>Discovery Calls</p></div>
+        <div class="flow-step"><div class="flow-number">9</div><p>Follow-Up & Report</p></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="section">
+        <div class="section-title">
+          <span class="badge">Mindmap Center</span>
+          <h2>Campaign Core</h2>
+        </div>
+        <div class="mindmap-center">
+          <div class="goal-circle">
+            <div>
+              <span>Main Goal</span>
+              <strong>Book Free 30-Minute Discovery Calls</strong>
+            </div>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <h3>Audiences</h3>
+              <div class="pill-list">
+                <div class="pill">Existing Clients</div>
+                <div class="pill">Warm Leads</div>
+                <div class="pill">Cold Australian Prospects</div>
+                <div class="pill">Dormant Contacts</div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <h3>Offers</h3>
+              <div class="pill-list">
+                <div class="pill">10% off ClickUp Consulting & Implementation</div>
+                <div class="pill">10% off Process Automation</div>
+                <div class="pill">10% off SOP Documentation</div>
+                <div class="pill">50% off Deposit of Intent for VCPH Hire only</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="badge">Production Asset</span>
+          <h2>Claude's Role</h2>
+        </div>
+        <div class="check-list">
+          <div class="check-item"><span class="check">✓</span><span>Draft blogs, SEO outlines, and meta descriptions</span></div>
+          <div class="check-item"><span class="check">✓</span><span>Write segmented email sequences and subject lines</span></div>
+          <div class="check-item"><span class="check">✓</span><span>Create LinkedIn posts in Eloiza's voice</span></div>
+          <div class="check-item"><span class="check">✓</span><span>Produce ad variants for LinkedIn, Meta, Google, and Reddit</span></div>
+          <div class="check-item"><span class="check">✓</span><span>Repurpose blogs into Reels, carousels, and newsletters</span></div>
+          <div class="check-item"><span class="check">✓</span><span>Analyze June 8 performance and recommend optimizations</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <span class="badge">Team Swimlane</span>
+        <h2>Who owns what</h2>
+      </div>
+      <div class="swimlane-grid">
+        <div class="lane-card">
+          <div class="lane-icon">C</div>
+          <h3>Content</h3>
+          <p>Blogs, LinkedIn, Reels, carousels, Reddit organic.</p>
+        </div>
+        <div class="lane-card">
+          <div class="lane-icon">E</div>
+          <h3>Email</h3>
+          <p>Segmented sequences, newsletters, deadline reminders.</p>
+        </div>
+        <div class="lane-card">
+          <div class="lane-icon">A</div>
+          <h3>Paid Ads</h3>
+          <p>LinkedIn, Meta, Google, and Reddit testing.</p>
+        </div>
+        <div class="lane-card">
+          <div class="lane-icon">L</div>
+          <h3>Landing Page</h3>
+          <p>EOFY offer page, unified booking path, and tracking.</p>
+        </div>
+        <div class="lane-card">
+          <div class="lane-icon">R</div>
+          <h3>Analytics</h3>
+          <p>CTR, CPL, booked calls, and source attribution.</p>
+        </div>
+        <div class="lane-card">
+          <div class="lane-icon">S</div>
+          <h3>Sales</h3>
+          <p>Discovery calls, lead qualification, and follow-up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div>
+        <span class="badge">Final CTA Path</span>
+        <h2>All campaign roads lead to one booking asset.</h2>
+        <p>Every organic post, email, newsletter, ad, blog, and retargeting touchpoint should move the prospect toward one action: book a free 30-minute discovery call before June 19.</p>
+      </div>
+      <div class="conversion-box">
+        <h3>Conversion Sequence</h3>
+        <div class="conversion-step">Content or Ad Click</div>
+        <div class="conversion-step">EOFY Landing Page</div>
+        <div class="conversion-step">Free 30-Minute Call CTA</div>
+        <div class="conversion-step">GHL Booking Form</div>
+        <div class="conversion-step final">Discovery Call Booked</div>
+      </div>
+    </section>
+
+    <p class="footer">Virtual Champions PH | Mid-Year EOFY 2026 Campaign Visual Workflow</p>
+  </main>
+</body>
+</html>
